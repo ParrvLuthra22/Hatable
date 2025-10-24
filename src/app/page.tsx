@@ -1,9 +1,10 @@
-const Page = () => {
+import { Prisma }  from "@/lib/db"
+
+const Page = async () => {
+  const users = await Prisma.user.findMany();
   return(
-    <div>
-      <button>
-        Click Me
-      </button>
+    <div> 
+      {JSON.stringify(users, null, 2)}
     </div>
   );
 }
